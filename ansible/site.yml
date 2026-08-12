@@ -1,0 +1,10 @@
+
+
+
+---
+- hosts: db_servers
+  become: yes
+  become_user: postgres
+
+  roles:
+    - database_setup

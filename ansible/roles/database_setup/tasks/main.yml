@@ -1,0 +1,11 @@
+
+---
+- name: Create the uptime_monitor database
+  community.postgresql.postgresql_db:
+    name: uptime_monitor
+    state: present
+
+- name: Run database schema creation
+  community.postgresql.postgresql_script:
+    login_db: uptime_monitor
+    path: "{{ role_path }}/files/table_creation.sql"
