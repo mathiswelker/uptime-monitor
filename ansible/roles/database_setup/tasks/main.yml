@@ -9,3 +9,8 @@
   community.postgresql.postgresql_script:
     login_db: uptime_monitor
     path: "{{ role_path }}/files/table_creation.sql"
+
+- name: Seed database with initial hosts
+  community.postgresql.postgresql_script:
+    login_db: uptime_monitor
+    path: "{{ role_path }}/files/table_initial_data.sql"
