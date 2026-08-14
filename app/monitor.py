@@ -46,7 +46,7 @@ def check_hosts():
       print(f"❌ Error checking {name} ({url}): {e}")
 
     # Determine if status is successful (HTTP codes 200 through 399)
-    is_up = 200 <= status_code < 400 if status_code else False
+    is_up = status_code > 0 and status_code < 500
 
     # 2. Insert the result into the pings table using your actual schema columns
     cursor.execute(
